@@ -1,3 +1,1 @@
-## 💻 Lenguajes que más uso :)
-
-![Lenguajes que más uso](languages.svg)
+<img src="languages.svg" alt="Lenguajes" width="100%">
