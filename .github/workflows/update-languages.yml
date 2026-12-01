@@ -8,12 +8,18 @@ on:
 permissions:
   contents: write             # permiso para guardar el archivo nuevo
 
+concurrency:                  # nunca corren dos robots al mismo tiempo
+  group: actualizar-tarjeta
+  cancel-in-progress: false
+
 jobs:
   actualizar:
     runs-on: ubuntu-latest
     steps:
-      - name: Descargar mi repo
+      - name: Descargar mi repo (siempre la versión más nueva)
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Instalar Python
         uses: actions/setup-python@v5
@@ -31,4 +37,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add languages.svg
           git diff --cached --quiet || git commit -m "Actualizar lenguajes"
+          git pull --rebase
           git push
