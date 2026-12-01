@@ -9,7 +9,7 @@ import urllib.request
 USUARIO = "diegoxd12wee436"
 EXTRAS = ["RobertoJarquinRR/AgroEco"]          # repos de otras cuentas que también cuentan
 PRINCIPALES = ["C#", "JavaScript", "CSS", "HTML"]  # solo estos salen en la tarjeta
-COLORES = {                                     # (color claro, color oscuro) de cada barra
+COLORES = {                                     # (color claro, color oscuro) de cada lenguaje
     "C#": ("#c4a1ff", "#7c3aed"),
     "JavaScript": ("#ffe45c", "#f59e0b"),
     "CSS": ("#79c0ff", "#2563eb"),
@@ -46,28 +46,39 @@ def calcular(total):
     return sorted(datos, key=lambda x: -x[1])   # el más usado primero
 
 
-# 🖌️ 4) DIBUJAR LA TARJETA
+# 🖌️ 4) DIBUJAR LA TARJETA (una sola barra con todos los colores)
 def dibujar(datos):
-    W, H, TX, TW = 540, 300, 150, 290
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Lenguajes que más uso">', "<defs>",
+    W, H = 600, 140
+    X0, BW = 30, 540          # donde empieza la barra y qué tan ancha es
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Lenguajes">', "<defs>",
          '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1b1f3a"/></linearGradient>',
-         '<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#c4a1ff"/><stop offset="0.5" stop-color="#79c0ff"/><stop offset="1" stop-color="#ffb38a"/></linearGradient>']
+         f'<clipPath id="redonda"><rect x="{X0}" y="62" width="{BW}" height="16" rx="8"/></clipPath>',
+         f'<clipPath id="revela"><rect x="{X0}" y="62" width="0" height="16"><animate attributeName="width" from="0" to="{BW}" dur="1.2s" fill="freeze"/></rect></clipPath>']
     for i, (nombre, _) in enumerate(datos):
         a, b = COLORES[nombre]
         s.append(f'<linearGradient id="g{i}" x1="0" x2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>')
     s.append("</defs>")
     s.append(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>')
-    s.append('<circle cx="472" cy="38" r="6" fill="#ff5f56"/><circle cx="492" cy="38" r="6" fill="#ffbd2e"/><circle cx="512" cy="38" r="6" fill="#27c93f"/>')
-    s.append(f'<text x="30" y="46" font-family="{FUENTE}" font-size="22" font-weight="700" fill="#ffffff">Lenguajes que más uso</text>')
-    s.append('<rect x="30" y="58" width="120" height="4" rx="2" fill="url(#ln)"/>')
+    s.append('<circle cx="524" cy="32" r="5" fill="#ff5f56"/><circle cx="542" cy="32" r="5" fill="#ffbd2e"/><circle cx="560" cy="32" r="5" fill="#27c93f"/>')
+    s.append(f'<text x="30" y="40" font-family="{FUENTE}" font-size="22" font-weight="700" fill="#ffffff">Lenguajes</text>')
+
+    # la barra: cada lenguaje es un pedazo del color que le toca
+    s.append('<g clip-path="url(#redonda)"><g clip-path="url(#revela)">')
+    s.append(f'<rect x="{X0}" y="62" width="{BW}" height="16" fill="#21262d"/>')
+    x = X0
     for i, (nombre, pct) in enumerate(datos):
-        y = 118 + i * 52
-        ancho = round(pct / 100 * TW, 1)
-        claro = COLORES[nombre][0]
-        s.append(f'<text x="30" y="{y+5}" font-family="{FUENTE}" font-size="16" font-weight="600" fill="#e6edf3">{nombre}</text>')
-        s.append(f'<rect x="{TX}" y="{y-9}" width="{TW}" height="16" rx="8" fill="#21262d"/>')
-        s.append(f'<rect x="{TX}" y="{y-9}" width="{ancho}" height="16" rx="8" fill="url(#g{i})"><animate attributeName="width" from="0" to="{ancho}" dur="1.1s" begin="{i*0.15:.2f}s" fill="freeze"/></rect>')
-        s.append(f'<text x="{TX+TW+16}" y="{y+5}" font-family="{FUENTE}" font-size="15" font-weight="700" fill="{claro}">{pct:.1f}%</text>')
+        ancho = pct / 100 * BW
+        s.append(f'<rect x="{x:.1f}" y="62" width="{ancho:.1f}" height="16" fill="url(#g{i})" stroke="#0f1226" stroke-width="2"/>')
+        x += ancho
+    s.append("</g></g>")
+
+    # la leyenda: puntito de color + nombre + porcentaje
+    for i, (nombre, pct) in enumerate(datos):
+        lx = X0 + i * 135
+        a, b = COLORES[nombre]
+        s.append(f'<circle cx="{lx+6}" cy="103" r="6" fill="url(#g{i})"/>')
+        s.append(f'<text x="{lx+18}" y="108" font-family="{FUENTE}" font-size="15" font-weight="600" fill="#e6edf3">{nombre}</text>')
+        s.append(f'<text x="{lx+18}" y="128" font-family="{FUENTE}" font-size="17" font-weight="700" fill="{a}">{pct:.1f}%</text>')
     s.append("</svg>")
     return "\n".join(s)
 
