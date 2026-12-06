@@ -1,21 +1,25 @@
 # 🎨 Este programa crea tu tarjeta languages.svg con tus lenguajes REALES.
+# Descubre solo qué lenguajes usas (con la API de GitHub), sin una lista fija.
 # GitHub lo ejecuta solo cada día (ver update-languages.yml).
 
+import html
 import json
 import os
 import urllib.request
 
 # ✏️ 1) DATOS QUE PUEDES CAMBIAR
 USUARIO = "diegoxd12wee436"
-EXTRAS = ["RobertoJarquinRR/AgroEco"]          # repos de otras cuentas que también cuentan
-PRINCIPALES = ["C#", "JavaScript", "CSS", "HTML"]  # solo estos salen en la tarjeta
-COLORES = {                                     # colores oficiales de GitHub para cada lenguaje
-    "C#": "#178600",          # 💚 verde
-    "JavaScript": "#f1e05a",
-    "CSS": "#663399",
-    "HTML": "#e34c26",
+EXTRAS = ["RobertoJarquinRR/AgroEco"]   # repos de otras cuentas que también cuentan
+MAXIMO = 4                              # cuántos lenguajes salen como máximo
+MINIMO = 2.0                            # un lenguaje con menos de este % no sale
+EXCLUIDOS = {                           # lo que NO es un lenguaje de programación
+    "HTML", "CSS", "SCSS", "Sass", "Less", "Stylus", "Markdown", "XML", "XSLT",
+    "JSON", "YAML", "TOML", "TeX", "Dockerfile", "Makefile", "Batchfile",
+    "Jupyter Notebook", "SVG", "Text", "reStructuredText", "Gherkin",
 }
-FUENTE = "Segoe UI, Ubuntu, Arial, sans-serif"
+COLOR_RESPALDO = "#8b949e"              # gris, si un lenguaje no tiene color conocido
+COLORES = {"C#": "#178600"}             # 💚 colores que quieres fijar tú
+FUENTE = "-apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 
 
 # 🌐 2) PEDIRLE DATOS A GITHUB
@@ -24,7 +28,7 @@ def pedir(url):
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = "Bearer " + token
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
         return json.load(r)
 
 
@@ -39,18 +43,41 @@ def contar_lenguajes():
     return total
 
 
-# 🧮 3) CALCULAR PORCENTAJES (solo entre tus lenguajes principales)
+def cargar_colores():
+    # los colores oficiales que GitHub usa para cada lenguaje (si falla, no pasa nada)
+    try:
+        url = "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json"
+        for nombre, info in pedir(url).items():
+            if info.get("color"):
+                COLORES.setdefault(nombre, info["color"])
+    except Exception as e:
+        print("No pude bajar los colores, uso gris:", e)
+
+
+# 🧮 3) ELEGIR LOS LENGUAJES Y CALCULAR PORCENTAJES
 def calcular(total):
-    suma = sum(total.get(l, 0) for l in PRINCIPALES)
-    datos = [(l, total.get(l, 0) / suma * 100) for l in PRINCIPALES]
-    return sorted(datos, key=lambda x: -x[1])   # el más usado primero
+    # 1. quitamos HTML, CSS y todo lo que no es programación
+    codigo = {l: b for l, b in total.items() if l not in EXCLUIDOS}
+    suma = sum(codigo.values())
+    if suma == 0:
+        return []
+    # 2. ordenamos del más usado al menos usado
+    datos = sorted(((l, b / suma * 100) for l, b in codigo.items()), key=lambda x: -x[1])
+    # 3. nos quedamos con los que pasan el mínimo, hasta el máximo
+    datos = [d for d in datos if d[1] >= MINIMO][:MAXIMO]
+    if not datos:
+        return []
+    # 4. repartimos el 100% entre los que quedaron
+    nuevo_total = sum(p for _, p in datos)
+    return [(l, p / nuevo_total * 100) for l, p in datos]
 
 
 # 🖌️ 4) DIBUJAR LA TARJETA (estilo GitHub: plana, sobria, se adapta a modo claro y oscuro)
 def dibujar(datos):
     W, H = 480, 104
     X0, BW, GAP = 24, 432, 2       # inicio de la barra, ancho total y espacio entre colores
-    resumen = ", ".join(f"{n} {p:.1f}%" for n, p in datos)
+    color = lambda n: COLORES.get(n, COLOR_RESPALDO)
+    resumen = html.escape(", ".join(f"{n} {p:.1f}%" for n, p in datos))
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FUENTE}" role="img" aria-label="Lenguajes: {resumen}">',
          f"<title>Lenguajes: {resumen}</title>",
          "<style>",
@@ -67,17 +94,17 @@ def dibujar(datos):
     x = X0
     for nombre, pct in datos:
         ancho = pct / 100 * util
-        s.append(f'<rect x="{x:.1f}" y="46" width="{ancho:.1f}" height="10" fill="{COLORES[nombre]}"/>')
+        s.append(f'<rect x="{x:.1f}" y="46" width="{ancho:.1f}" height="10" fill="{color(nombre)}"/>')
         x += ancho + GAP
     s.append("</g>")
 
-    # la leyenda: puntito + nombre + porcentaje, repartidos en una línea
+    # la leyenda: puntito + nombre + porcentaje
     anchos = [18 + len(n) * 7.4 + 6 + len(f"{p:.1f}%") * 6.9 for n, p in datos]
-    espacio = max(14, (BW - sum(anchos)) / (len(datos) - 1))
+    espacio = max(14, min(28, (BW - sum(anchos)) / max(1, len(datos) - 1)))
     lx = X0
     for (nombre, pct), ancho in zip(datos, anchos):
-        s.append(f'<circle cx="{lx+5:.1f}" cy="84" r="5" fill="{COLORES[nombre]}"/>')
-        s.append(f'<text class="lg-t1" x="{lx+18:.1f}" y="89" font-size="13" font-weight="600">{nombre}<tspan class="lg-t2" font-weight="400" dx="6">{pct:.1f}%</tspan></text>')
+        s.append(f'<circle cx="{lx+5:.1f}" cy="84" r="5" fill="{color(nombre)}"/>')
+        s.append(f'<text class="lg-t1" x="{lx+18:.1f}" y="89" font-size="13" font-weight="600">{html.escape(nombre)}<tspan class="lg-t2" font-weight="400" dx="6">{pct:.1f}%</tspan></text>')
         lx += ancho + espacio
     s.append("</svg>")
     return "\n".join(s)
@@ -85,7 +112,10 @@ def dibujar(datos):
 
 # ▶️ 5) EJECUTAR TODO
 if __name__ == "__main__":
+    cargar_colores()
     datos = calcular(contar_lenguajes())
+    if not datos:
+        raise SystemExit("No encontré lenguajes de programación, no cambio la tarjeta.")
     with open("languages.svg", "w", encoding="utf-8") as f:
         f.write(dibujar(datos))
     for nombre, pct in datos:
