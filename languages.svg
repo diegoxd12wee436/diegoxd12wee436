@@ -1,33 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="140" viewBox="0 0 600 140" role="img" aria-label="Lenguajes">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1b1f3a"/></linearGradient>
-<clipPath id="redonda"><rect x="30" y="62" width="540" height="16" rx="8"/></clipPath>
-<clipPath id="revela"><rect x="30" y="62" width="0" height="16"><animate attributeName="width" from="0" to="540" dur="1.2s" fill="freeze"/></rect></clipPath>
-<linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#c4a1ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-<linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-<linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#79c0ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-<linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
-</defs>
-<rect x="1" y="1" width="598" height="138" rx="16" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>
-<circle cx="524" cy="32" r="5" fill="#ff5f56"/><circle cx="542" cy="32" r="5" fill="#ffbd2e"/><circle cx="560" cy="32" r="5" fill="#27c93f"/>
-<text x="30" y="40" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Lenguajes</text>
-<g clip-path="url(#redonda)"><g clip-path="url(#revela)">
-<rect x="30" y="62" width="540" height="16" fill="#21262d"/>
-<rect x="30.0" y="62" width="371.4" height="16" fill="url(#g0)" stroke="#0f1226" stroke-width="2"/>
-<rect x="401.4" y="62" width="58.5" height="16" fill="url(#g1)" stroke="#0f1226" stroke-width="2"/>
-<rect x="460.0" y="62" width="56.3" height="16" fill="url(#g2)" stroke="#0f1226" stroke-width="2"/>
-<rect x="516.2" y="62" width="53.8" height="16" fill="url(#g3)" stroke="#0f1226" stroke-width="2"/>
-</g></g>
-<circle cx="36" cy="103" r="6" fill="url(#g0)"/>
-<text x="48" y="108" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">C#</text>
-<text x="48" y="128" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="17" font-weight="700" fill="#c4a1ff">68.8%</text>
-<circle cx="171" cy="103" r="6" fill="url(#g1)"/>
-<text x="183" y="108" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">JavaScript</text>
-<text x="183" y="128" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffe45c">10.8%</text>
-<circle cx="306" cy="103" r="6" fill="url(#g2)"/>
-<text x="318" y="108" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">CSS</text>
-<text x="318" y="128" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="17" font-weight="700" fill="#79c0ff">10.4%</text>
-<circle cx="441" cy="103" r="6" fill="url(#g3)"/>
-<text x="453" y="108" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">HTML</text>
-<text x="453" y="128" font-family="Segoe UI, Ubuntu, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffb38a">10.0%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="Segoe UI, Ubuntu, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 68.8%, JavaScript 10.8%, CSS 10.4%, HTML 10.0%">
+<title>Lenguajes: C# 68.8%, JavaScript 10.8%, CSS 10.4%, HTML 10.0%</title>
+<style>
+.lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}
+@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}}
+</style>
+<clipPath id="lg-barra"><rect x="24" y="46" width="432" height="10" rx="5"/></clipPath>
+<rect class="lg-bg" x="0.5" y="0.5" width="479" height="103" rx="8" stroke-width="1"/>
+<text class="lg-t1" x="24" y="31" font-size="16" font-weight="600">Lenguajes</text>
+<g clip-path="url(#lg-barra)">
+<rect x="24.0" y="46" width="293.0" height="10" fill="#178600"/>
+<rect x="319.0" y="46" width="46.2" height="10" fill="#f1e05a"/>
+<rect x="367.2" y="46" width="44.4" height="10" fill="#663399"/>
+<rect x="413.6" y="46" width="42.4" height="10" fill="#e34c26"/>
+</g>
+<circle cx="29.0" cy="84" r="5" fill="#178600"/>
+<text class="lg-t1" x="42.0" y="89" font-size="13" font-weight="600">C#<tspan class="lg-t2" font-weight="400" dx="6">68.8%</tspan></text>
+<circle cx="121.4" cy="84" r="5" fill="#f1e05a"/>
+<text class="lg-t1" x="134.4" y="89" font-size="13" font-weight="600">JavaScript<tspan class="lg-t2" font-weight="400" dx="6">10.8%</tspan></text>
+<circle cx="273.1" cy="84" r="5" fill="#663399"/>
+<text class="lg-t1" x="286.1" y="89" font-size="13" font-weight="600">CSS<tspan class="lg-t2" font-weight="400" dx="6">10.4%</tspan></text>
+<circle cx="372.9" cy="84" r="5" fill="#e34c26"/>
+<text class="lg-t1" x="385.9" y="89" font-size="13" font-weight="600">HTML<tspan class="lg-t2" font-weight="400" dx="6">10.0%</tspan></text>
 </svg>
