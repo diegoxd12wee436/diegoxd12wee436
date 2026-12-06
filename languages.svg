@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="Segoe UI, Ubuntu, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 68.8%, JavaScript 10.8%, CSS 10.4%, HTML 10.0%">
-<title>Lenguajes: C# 68.8%, JavaScript 10.8%, CSS 10.4%, HTML 10.0%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 71.3%, PHP 12.1%, JavaScript 11.2%, Blade 5.4%">
+<title>Lenguajes: C# 71.3%, PHP 12.1%, JavaScript 11.2%, Blade 5.4%</title>
 <style>
 .lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}
 @media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}}
@@ -8,17 +8,17 @@
 <rect class="lg-bg" x="0.5" y="0.5" width="479" height="103" rx="8" stroke-width="1"/>
 <text class="lg-t1" x="24" y="31" font-size="16" font-weight="600">Lenguajes</text>
 <g clip-path="url(#lg-barra)">
-<rect x="24.0" y="46" width="293.0" height="10" fill="#178600"/>
-<rect x="319.0" y="46" width="46.2" height="10" fill="#f1e05a"/>
-<rect x="367.2" y="46" width="44.4" height="10" fill="#663399"/>
-<rect x="413.6" y="46" width="42.4" height="10" fill="#e34c26"/>
+<rect x="24.0" y="46" width="303.6" height="10" fill="#178600"/>
+<rect x="329.6" y="46" width="51.6" height="10" fill="#4F5D95"/>
+<rect x="383.2" y="46" width="47.8" height="10" fill="#f1e05a"/>
+<rect x="433.0" y="46" width="23.0" height="10" fill="#f7523f"/>
 </g>
 <circle cx="29.0" cy="84" r="5" fill="#178600"/>
-<text class="lg-t1" x="42.0" y="89" font-size="13" font-weight="600">C#<tspan class="lg-t2" font-weight="400" dx="6">68.8%</tspan></text>
-<circle cx="121.4" cy="84" r="5" fill="#f1e05a"/>
-<text class="lg-t1" x="134.4" y="89" font-size="13" font-weight="600">JavaScript<tspan class="lg-t2" font-weight="400" dx="6">10.8%</tspan></text>
-<circle cx="273.1" cy="84" r="5" fill="#663399"/>
-<text class="lg-t1" x="286.1" y="89" font-size="13" font-weight="600">CSS<tspan class="lg-t2" font-weight="400" dx="6">10.4%</tspan></text>
-<circle cx="372.9" cy="84" r="5" fill="#e34c26"/>
-<text class="lg-t1" x="385.9" y="89" font-size="13" font-weight="600">HTML<tspan class="lg-t2" font-weight="400" dx="6">10.0%</tspan></text>
+<text class="lg-t1" x="42.0" y="89" font-size="13" font-weight="600">C#<tspan class="lg-t2" font-weight="400" dx="6">71.3%</tspan></text>
+<circle cx="121.3" cy="84" r="5" fill="#4F5D95"/>
+<text class="lg-t1" x="134.3" y="89" font-size="13" font-weight="600">PHP<tspan class="lg-t2" font-weight="400" dx="6">12.1%</tspan></text>
+<circle cx="220.9" cy="84" r="5" fill="#f1e05a"/>
+<text class="lg-t1" x="233.9" y="89" font-size="13" font-weight="600">JavaScript<tspan class="lg-t2" font-weight="400" dx="6">11.2%</tspan></text>
+<circle cx="372.4" cy="84" r="5" fill="#f7523f"/>
+<text class="lg-t1" x="385.4" y="89" font-size="13" font-weight="600">Blade<tspan class="lg-t2" font-weight="400" dx="6">5.4%</tspan></text>
 </svg>
