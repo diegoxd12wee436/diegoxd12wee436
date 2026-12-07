@@ -1,17 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 71.6%, PHP 13.1%, JavaScript 12.2%, Kotlin 3.1%">
 <title>Lenguajes: C# 71.6%, PHP 13.1%, JavaScript 12.2%, Kotlin 3.1%</title>
 <style>
-.lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}
-@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}}
+.lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}.lg-dot{fill:#1f2328;opacity:.09}
+@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}.lg-dot{fill:#e6edf3;opacity:.07}}
 .lg-seg{transform-box:fill-box;transform-origin:left center;animation:lg-grow .8s cubic-bezier(.2,.8,.2,1) both}
 .lg-item{animation:lg-in .6s ease both}
 @keyframes lg-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes lg-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.lg-seg,.lg-item{animation:none}}
+.lg-grid{animation:lg-mover 10s linear infinite}
+@keyframes lg-mover{to{transform:translate(16px,16px)}}
+.lg-respira{opacity:0;animation:lg-pulso 3.6s ease-in-out 1.4s infinite}
+@keyframes lg-pulso{0%,100%{opacity:0}50%{opacity:.6}}
+@media (prefers-reduced-motion: reduce){.lg-seg,.lg-item,.lg-grid,.lg-respira{animation:none}}
 </style>
 <clipPath id="lg-barra"><rect x="24" y="46" width="432" height="10" rx="5"/></clipPath>
+<clipPath id="lg-tarjeta"><rect x="0.5" y="0.5" width="479" height="103" rx="8"/></clipPath>
+<pattern id="lg-puntos" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="lg-dot" cx="2" cy="2" r="1"/></pattern>
+<filter id="lg-brillo" x="-10%" y="-400%" width="120%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>
 <rect class="lg-bg" x="0.5" y="0.5" width="479" height="103" rx="8" stroke-width="1"/>
+<g clip-path="url(#lg-tarjeta)"><rect class="lg-grid" x="-16" y="-16" width="512" height="136" fill="url(#lg-puntos)"/></g>
 <text class="lg-t1" x="24" y="31" font-size="16" font-weight="600">Lenguajes</text>
+<rect class="lg-respira" x="24" y="46" width="305.0" height="10" rx="5" fill="#178600" filter="url(#lg-brillo)"/>
 <g clip-path="url(#lg-barra)">
 <rect class="lg-seg" style="animation-delay:0.00s" x="24.0" y="46" width="305.0" height="10" fill="#178600"/>
 <rect class="lg-seg" style="animation-delay:0.20s" x="331.0" y="46" width="55.8" height="10" fill="#4F5D95"/>
