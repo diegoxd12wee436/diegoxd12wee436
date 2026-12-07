@@ -12,10 +12,13 @@ USUARIO = "diegoxd12wee436"
 EXTRAS = ["RobertoJarquinRR/AgroEco"]   # repos de otras cuentas que también cuentan
 MAXIMO = 4                              # cuántos lenguajes salen como máximo
 MINIMO = 2.0                            # un lenguaje con menos de este % no sale
+MIN_PROYECTOS = 1                       # en cuántos proyectos debe estar (1 = sale aunque sea en uno solo)
+MIN_BYTES = 1000                        # y con algo de código de verdad en cada uno
 EXCLUIDOS = {                           # lo que NO es un lenguaje de programación
     "HTML", "CSS", "SCSS", "Sass", "Less", "Stylus", "Markdown", "XML", "XSLT",
     "JSON", "YAML", "TOML", "TeX", "Dockerfile", "Makefile", "Batchfile",
     "Jupyter Notebook", "SVG", "Text", "reStructuredText", "Gherkin",
+    "Blade", "Twig", "Liquid", "Handlebars", "EJS", "Pug", "Smarty", "HTML+Razor",   # plantillas
 }
 COLOR_RESPALDO = "#8b949e"              # gris, si un lenguaje no tiene color conocido
 COLORES = {"C#": "#178600"}             # 💚 colores que quieres fijar tú
@@ -36,11 +39,20 @@ def contar_lenguajes():
     repos = [r["full_name"] for r in pedir(f"https://api.github.com/users/{USUARIO}/repos?per_page=100")
              if not r["fork"]]          # ignoramos forks (copias de otros)
     repos += EXTRAS
-    total = {}
-    for repo in repos:
-        for lenguaje, bytes_ in pedir(f"https://api.github.com/repos/{repo}/languages").items():
+    return resumir([pedir(f"https://api.github.com/repos/{repo}/languages") for repo in repos])
+
+
+def resumir(lista_de_repos):
+    # recibe los lenguajes de cada repo y devuelve:
+    #   total     -> cuántos bytes de código tienes de cada lenguaje
+    #   proyectos -> en cuántos proyectos distintos usas cada lenguaje
+    total, proyectos = {}, {}
+    for lenguajes in lista_de_repos:
+        for lenguaje, bytes_ in lenguajes.items():
             total[lenguaje] = total.get(lenguaje, 0) + bytes_
-    return total
+            if bytes_ >= MIN_BYTES:                       # que sea un uso de verdad, no 2 líneas
+                proyectos[lenguaje] = proyectos.get(lenguaje, 0) + 1
+    return total, proyectos
 
 
 def cargar_colores():
@@ -55,9 +67,10 @@ def cargar_colores():
 
 
 # 🧮 3) ELEGIR LOS LENGUAJES Y CALCULAR PORCENTAJES
-def calcular(total):
-    # 1. quitamos HTML, CSS y todo lo que no es programación
-    codigo = {l: b for l, b in total.items() if l not in EXCLUIDOS}
+def calcular(total, proyectos):
+    # 1. quitamos lo que no es programación y lo que usas en muy pocos proyectos
+    codigo = {l: b for l, b in total.items()
+              if l not in EXCLUIDOS and proyectos.get(l, 0) >= MIN_PROYECTOS}
     suma = sum(codigo.values())
     if suma == 0:
         return []
@@ -83,6 +96,11 @@ def dibujar(datos):
          "<style>",
          ".lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}",
          "@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}}",
+         ".lg-seg{transform-box:fill-box;transform-origin:left center;animation:lg-grow .8s cubic-bezier(.2,.8,.2,1) both}",
+         ".lg-item{animation:lg-in .6s ease both}",
+         "@keyframes lg-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}",
+         "@keyframes lg-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}",
+         "@media (prefers-reduced-motion: reduce){.lg-seg,.lg-item{animation:none}}",
          "</style>",
          f'<clipPath id="lg-barra"><rect x="{X0}" y="46" width="{BW}" height="10" rx="5"/></clipPath>',
          f'<rect class="lg-bg" x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="8" stroke-width="1"/>',
@@ -92,9 +110,9 @@ def dibujar(datos):
     util = BW - GAP * (len(datos) - 1)
     s.append('<g clip-path="url(#lg-barra)">')
     x = X0
-    for nombre, pct in datos:
+    for i, (nombre, pct) in enumerate(datos):
         ancho = pct / 100 * util
-        s.append(f'<rect x="{x:.1f}" y="46" width="{ancho:.1f}" height="10" fill="{color(nombre)}"/>')
+        s.append(f'<rect class="lg-seg" style="animation-delay:{i*0.2:.2f}s" x="{x:.1f}" y="46" width="{ancho:.1f}" height="10" fill="{color(nombre)}"/>')
         x += ancho + GAP
     s.append("</g>")
 
@@ -102,9 +120,11 @@ def dibujar(datos):
     anchos = [18 + len(n) * 7.4 + 6 + len(f"{p:.1f}%") * 6.9 for n, p in datos]
     espacio = max(14, min(28, (BW - sum(anchos)) / max(1, len(datos) - 1)))
     lx = X0
-    for (nombre, pct), ancho in zip(datos, anchos):
+    for i, ((nombre, pct), ancho) in enumerate(zip(datos, anchos)):
+        s.append(f'<g class="lg-item" style="animation-delay:{0.4 + i*0.15:.2f}s">')
         s.append(f'<circle cx="{lx+5:.1f}" cy="84" r="5" fill="{color(nombre)}"/>')
         s.append(f'<text class="lg-t1" x="{lx+18:.1f}" y="89" font-size="13" font-weight="600">{html.escape(nombre)}<tspan class="lg-t2" font-weight="400" dx="6">{pct:.1f}%</tspan></text>')
+        s.append("</g>")
         lx += ancho + espacio
     s.append("</svg>")
     return "\n".join(s)
@@ -113,7 +133,8 @@ def dibujar(datos):
 # ▶️ 5) EJECUTAR TODO
 if __name__ == "__main__":
     cargar_colores()
-    datos = calcular(contar_lenguajes())
+    total, proyectos = contar_lenguajes()
+    datos = calcular(total, proyectos)
     if not datos:
         raise SystemExit("No encontré lenguajes de programación, no cambio la tarjeta.")
     with open("languages.svg", "w", encoding="utf-8") as f:
