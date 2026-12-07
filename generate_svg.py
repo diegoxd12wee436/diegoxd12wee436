@@ -94,20 +94,30 @@ def dibujar(datos):
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FUENTE}" role="img" aria-label="Lenguajes: {resumen}">',
          f"<title>Lenguajes: {resumen}</title>",
          "<style>",
-         ".lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}",
-         "@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}}",
+         ".lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}.lg-dot{fill:#1f2328;opacity:.09}",
+         "@media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}.lg-dot{fill:#e6edf3;opacity:.07}}",
          ".lg-seg{transform-box:fill-box;transform-origin:left center;animation:lg-grow .8s cubic-bezier(.2,.8,.2,1) both}",
          ".lg-item{animation:lg-in .6s ease both}",
          "@keyframes lg-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}",
          "@keyframes lg-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}",
-         "@media (prefers-reduced-motion: reduce){.lg-seg,.lg-item{animation:none}}",
+         ".lg-grid{animation:lg-mover 10s linear infinite}",
+         "@keyframes lg-mover{to{transform:translate(16px,16px)}}",
+         ".lg-respira{opacity:0;animation:lg-pulso 3.6s ease-in-out 1.4s infinite}",
+         "@keyframes lg-pulso{0%,100%{opacity:0}50%{opacity:.6}}",
+         "@media (prefers-reduced-motion: reduce){.lg-seg,.lg-item,.lg-grid,.lg-respira{animation:none}}",
          "</style>",
          f'<clipPath id="lg-barra"><rect x="{X0}" y="46" width="{BW}" height="10" rx="5"/></clipPath>',
+         f'<clipPath id="lg-tarjeta"><rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="8"/></clipPath>',
+         '<pattern id="lg-puntos" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="lg-dot" cx="2" cy="2" r="1"/></pattern>',
+         '<filter id="lg-brillo" x="-10%" y="-400%" width="120%" height="900%"><feGaussianBlur stdDeviation="5"/></filter>',
          f'<rect class="lg-bg" x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="8" stroke-width="1"/>',
+         f'<g clip-path="url(#lg-tarjeta)"><rect class="lg-grid" x="-16" y="-16" width="{W+32}" height="{H+32}" fill="url(#lg-puntos)"/></g>',
          f'<text class="lg-t1" x="{X0}" y="31" font-size="16" font-weight="600">Lenguajes</text>']
 
     # la barra: cada lenguaje es un pedazo de su color
     util = BW - GAP * (len(datos) - 1)
+    # 💚 el brillo que "respira" detrás del lenguaje #1
+    s.append(f'<rect class="lg-respira" x="{X0}" y="46" width="{datos[0][1] / 100 * util:.1f}" height="10" rx="5" fill="{color(datos[0][0])}" filter="url(#lg-brillo)"/>')
     s.append('<g clip-path="url(#lg-barra)">')
     x = X0
     for i, (nombre, pct) in enumerate(datos):
