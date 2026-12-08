@@ -20,11 +20,11 @@
 <rect class="lg-bg" x="0.5" y="0.5" width="479" height="103" rx="8" stroke-width="1"/>
 <g clip-path="url(#lg-tarjeta)"><rect class="lg-grid" x="-16" y="-16" width="512" height="136" fill="url(#lg-puntos)"/></g>
 <text class="lg-t1" x="24" y="31" font-size="16" font-weight="600">Lenguajes</text>
-<rect class="lg-respira" x="24" y="46" width="305.2" height="10" rx="5" fill="#178600" filter="url(#lg-brillo)"/>
+<rect class="lg-respira" x="24" y="46" width="305.4" height="10" rx="5" fill="#178600" filter="url(#lg-brillo)"/>
 <g clip-path="url(#lg-barra)">
-<rect class="lg-seg" style="animation-delay:0.00s" x="24.0" y="46" width="305.2" height="10" fill="#178600"/>
-<rect class="lg-seg" style="animation-delay:0.20s" x="331.2" y="46" width="55.7" height="10" fill="#4F5D95"/>
-<rect class="lg-seg" style="animation-delay:0.40s" x="388.9" y="46" width="51.7" height="10" fill="#f1e05a"/>
+<rect class="lg-seg" style="animation-delay:0.00s" x="24.0" y="46" width="305.4" height="10" fill="#178600"/>
+<rect class="lg-seg" style="animation-delay:0.20s" x="331.4" y="46" width="55.6" height="10" fill="#4F5D95"/>
+<rect class="lg-seg" style="animation-delay:0.40s" x="389.0" y="46" width="51.6" height="10" fill="#f1e05a"/>
 <rect class="lg-seg" style="animation-delay:0.60s" x="442.6" y="46" width="13.4" height="10" fill="#A97BFF"/>
 </g>
 <g class="lg-item" style="animation-delay:0.40s">
