@@ -15,7 +15,7 @@ MINIMO = 2.0                            # un lenguaje con menos de este % no sal
 MIN_PROYECTOS = 1                       # en cuántos proyectos debe estar (1 = sale aunque sea en uno solo)
 MIN_BYTES = 1000                        # y con algo de código de verdad en cada uno
 EXCLUIDOS = {                           # lo que NO es un lenguaje de programación
-    "HTML", "CSS", "SCSS", "Sass", "Less", "Stylus", "Markdown", "XML", "XSLT",
+    "HTML", "CSS", "SCSS", "PHP","Sass", "Less", "Stylus", "Markdown", "XML", "XSLT",
     "JSON", "YAML", "TOML", "TeX", "Dockerfile", "Makefile", "Batchfile",
     "Jupyter Notebook", "SVG", "Text", "reStructuredText", "Gherkin",
     "Blade", "Twig", "Liquid", "Handlebars", "EJS", "Pug", "Smarty", "HTML+Razor",   # plantillas
