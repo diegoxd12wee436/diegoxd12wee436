@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 86.1%, JavaScript 11.1%, Kotlin 2.9%">
-<title>Lenguajes: C# 86.1%, JavaScript 11.1%, Kotlin 2.9%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Lenguajes: C# 89.5%, JavaScript 8.3%, Kotlin 2.2%">
+<title>Lenguajes: C# 89.5%, JavaScript 8.3%, Kotlin 2.2%</title>
 <style>
 .lg-bg{fill:#ffffff;stroke:#d0d7de}.lg-t1{fill:#1f2328}.lg-t2{fill:#656d76}.lg-dot{fill:#1f2328;opacity:.09}
 @media (prefers-color-scheme: dark){.lg-bg{fill:#0d1117;stroke:#30363d}.lg-t1{fill:#e6edf3}.lg-t2{fill:#8b949e}.lg-dot{fill:#e6edf3;opacity:.07}}
@@ -20,22 +20,22 @@
 <rect class="lg-bg" x="0.5" y="0.5" width="479" height="103" rx="8" stroke-width="1"/>
 <g clip-path="url(#lg-tarjeta)"><rect class="lg-grid" x="-16" y="-16" width="512" height="136" fill="url(#lg-puntos)"/></g>
 <text class="lg-t1" x="24" y="31" font-size="16" font-weight="600">Lenguajes</text>
-<rect class="lg-respira" x="24" y="46" width="368.4" height="10" rx="5" fill="#178600" filter="url(#lg-brillo)"/>
+<rect class="lg-respira" x="24" y="46" width="383.0" height="10" rx="5" fill="#178600" filter="url(#lg-brillo)"/>
 <g clip-path="url(#lg-barra)">
-<rect class="lg-seg" style="animation-delay:0.00s" x="24.0" y="46" width="368.4" height="10" fill="#178600"/>
-<rect class="lg-seg" style="animation-delay:0.20s" x="394.4" y="46" width="47.3" height="10" fill="#f1e05a"/>
-<rect class="lg-seg" style="animation-delay:0.40s" x="443.7" y="46" width="12.3" height="10" fill="#A97BFF"/>
+<rect class="lg-seg" style="animation-delay:0.00s" x="24.0" y="46" width="383.0" height="10" fill="#178600"/>
+<rect class="lg-seg" style="animation-delay:0.20s" x="409.0" y="46" width="35.7" height="10" fill="#f1e05a"/>
+<rect class="lg-seg" style="animation-delay:0.40s" x="446.7" y="46" width="9.3" height="10" fill="#A97BFF"/>
 </g>
 <g class="lg-item" style="animation-delay:0.40s">
 <circle cx="29.0" cy="84" r="5" fill="#178600"/>
-<text class="lg-t1" x="42.0" y="89" font-size="13" font-weight="600">C#<tspan class="lg-t2" font-weight="400" dx="6">86.1%</tspan></text>
+<text class="lg-t1" x="42.0" y="89" font-size="13" font-weight="600">C#<tspan class="lg-t2" font-weight="400" dx="6">89.5%</tspan></text>
 </g>
 <g class="lg-item" style="animation-delay:0.55s">
 <circle cx="130.3" cy="84" r="5" fill="#f1e05a"/>
-<text class="lg-t1" x="143.3" y="89" font-size="13" font-weight="600">JavaScript<tspan class="lg-t2" font-weight="400" dx="6">11.1%</tspan></text>
+<text class="lg-t1" x="143.3" y="89" font-size="13" font-weight="600">JavaScript<tspan class="lg-t2" font-weight="400" dx="6">8.3%</tspan></text>
 </g>
 <g class="lg-item" style="animation-delay:0.70s">
-<circle cx="290.8" cy="84" r="5" fill="#A97BFF"/>
-<text class="lg-t1" x="303.8" y="89" font-size="13" font-weight="600">Kotlin<tspan class="lg-t2" font-weight="400" dx="6">2.9%</tspan></text>
+<circle cx="283.9" cy="84" r="5" fill="#A97BFF"/>
+<text class="lg-t1" x="296.9" y="89" font-size="13" font-weight="600">Kotlin<tspan class="lg-t2" font-weight="400" dx="6">2.2%</tspan></text>
 </g>
 </svg>
